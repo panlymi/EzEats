@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EZ Eats Campus Meal App</title>
+    <link rel="icon" type="image/png" href="ez-eats-favicon.png?v=transparent-logo" />
+    <link rel="stylesheet" href="styles.css?v=interface-polish" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="EZ Eats application prototype">
+      <section class="phone-frame">
+        <div class="app-top">
+          <button class="brand-button" data-view="home" aria-label="Go to home">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="ez-eats-logo-transparent.png?v=transparent-logo" alt="" />
+            </span>
+          </button>
+
+          <button class="icon-button notification-button" data-view="inbox" aria-label="Open inbox">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+              <path d="M10 21h4" />
+            </svg>
+            <span class="badge" id="notificationBadge">1</span>
+          </button>
+        </div>
+
+        <div class="app-content">
+          <section class="screen active" id="homeScreen" aria-label="Home">
+            <div class="hero-panel">
+              <div class="food-pattern" aria-hidden="true"></div>
+              <div class="meal-spotlight">
+                <img class="front-food-photo" src="frontpage-food-crop.jpeg" alt="Campus dining platter" />
+              </div>
+
+              <button class="primary-cta" data-view="preorder">Order Your Meal Now</button>
+            </div>
+
+            <div class="home-dashboard" id="homeDashboard" aria-label="Today summary"></div>
+            <div class="current-order-card" id="currentOrderCard"></div>
+
+            <div class="feature-grid" aria-label="Main services">
+              <button class="feature-card" data-view="cafeterias">
+                <span class="feature-badge">Nearby</span>
+                <img class="feature-photo" src="gambers ent/cafe1.png" alt="Campus cafeteria" />
+                <strong>Campus Cafeteria</strong>
+              </button>
+              <button class="feature-card" data-view="preorder">
+                <span class="feature-icon preorder-icon" aria-hidden="true"></span>
+                <strong>Meal Preorder</strong>
+              </button>
+              <button class="feature-card" data-view="weekly">
+                <span class="feature-badge">AI</span>
+                <span class="feature-icon weekly-icon" aria-hidden="true"></span>
+                <strong>Weekly Meal Plan</strong>
+              </button>
+              <button class="feature-card calorie-card" data-view="calorie">
+                <span>1500 kcal target</span>
+                <strong>Daily Calorie</strong>
+                <span class="calorie-flame" aria-hidden="true"></span>
+              </button>
+              <button class="feature-card" data-view="rewards">
+                <span class="feature-badge">100 pts</span>
+                <span class="feature-icon reward-icon" aria-hidden="true"></span>
+                <strong>Rewards</strong>
+              </button>
+              <button class="feature-card" data-view="runner">
+                <span class="feature-badge">Student Runner</span>
+                <span class="feature-icon runner-icon" aria-hidden="true"></span>
+                <strong>Runner Program</strong>
+              </button>
+            </div>
+          </section>
+
+          <section class="screen" id="cafeteriasScreen" aria-label="Campus cafeterias">
+            <div class="product-titlebar">
+              <button class="back-button ghost" data-view="home" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <h1>Campus Cafeteria</h1>
+            </div>
+            <div class="campus-map" aria-hidden="true">
+              <span class="map-pin main-pin"></span>
+              <span class="map-pin small-pin"></span>
+            </div>
+            <div class="nearby-card">
+              <strong>You are near Kolej Bendahara Cafeteria.</strong>
+              <span>Mock GPS location for prototype demonstration</span>
+            </div>
+            <div class="search-row">
+              <input id="cafeteriaSearch" type="search" placeholder="Search cafeteria or menu" />
+            </div>
+            <div class="segment-tabs" aria-label="Cafeteria filter">
+              <button class="active" type="button">On Campus</button>
+              <button type="button">Nearby</button>
+            </div>
+            <div class="cafeteria-list" id="cafeteriaList"></div>
+          </section>
+
+          <section class="screen" id="preorderScreen" aria-label="Meal preorder">
+            <div class="product-titlebar">
+              <button class="back-button ghost" data-view="home" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <h1>Meal Pre-order</h1>
+            </div>
+            <p class="screen-note">Pre-order your meals, avoid the long queue.</p>
+            <div class="macro-legend" aria-label="Nutrition shortcut legend">
+              <span><strong>P</strong> = Protein</span>
+              <span><strong>C</strong> = Carbohydrates</span>
+              <span><strong>F</strong> = Fat</span>
+            </div>
+
+            <div class="order-layout">
+              <div class="meal-list" id="mealList"></div>
+              <aside class="order-card" aria-label="Order summary">
+                <h2>Your preorder</h2>
+                <div class="form-grid">
+                  <label>
+                    Pickup date
+                    <input id="pickupDate" type="date" />
+                  </label>
+                  <label>
+                    Pickup time
+                    <select id="pickupTime">
+                      <option>11:30 AM</option>
+                      <option>12:00 PM</option>
+                      <option>12:30 PM</option>
+                      <option>1:00 PM</option>
+                      <option>1:30 PM</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="summary-box">
+                  <span id="selectedMealName">Select a meal</span>
+                  <strong id="selectedMealPrice">RM0.00</strong>
+                </div>
+                <p class="mini-note" id="selectedMealTags">Balanced Meal</p>
+                <div class="quantity-row">
+                  <span>Quantity</span>
+                  <div>
+                    <button class="stepper" id="decreaseQty" aria-label="Decrease quantity">-</button>
+                    <output id="quantityOutput">1</output>
+                    <button class="stepper" id="increaseQty" aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
+                <div class="total-row">
+                  <span>Total</span>
+                  <strong id="orderTotal">RM0.00</strong>
+                </div>
+                <div class="payment-section">
+                  <span>Payment method</span>
+                  <div class="payment-options">
+                    <button class="payment-option active" data-payment="E-wallet" type="button">E-wallet</button>
+                    <button class="payment-option" data-payment="Online banking" type="button">Online banking</button>
+                    <button class="payment-option" data-payment="Reward points" type="button">Reward points</button>
+                  </div>
+                  <small>Selected: <strong id="selectedPaymentMethod">E-wallet</strong></small>
+                </div>
+                <button class="solid-button" id="placeOrderButton">Place Preorder</button>
+              </aside>
+            </div>
+          </section>
+
+          <section class="screen" id="orderStatusScreen" aria-label="Order status and receipt">
+            <div class="product-titlebar">
+              <button class="back-button ghost" data-view="preorder" aria-label="Back to preorder">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <h1>Order Status</h1>
+            </div>
+            <div class="receipt-card">
+              <span>Receipt / Confirmation</span>
+              <strong id="receiptOrderNumber">EZ1048</strong>
+              <dl>
+                <div><dt>Meal</dt><dd id="receiptMeal">Grilled Chicken Rice Bowl</dd></div>
+                <div><dt>Cafeteria</dt><dd id="receiptCafeteria">Kolej Bendahara Cafeteria</dd></div>
+                <div><dt>Pickup time</dt><dd id="receiptPickupTime">12:30 PM</dd></div>
+                <div><dt>Estimated ready</dt><dd id="receiptReadyTime">12:45 PM</dd></div>
+                <div><dt>Payment</dt><dd id="receiptPayment">E-wallet</dd></div>
+                <div><dt>Total</dt><dd id="receiptTotal">RM9.50</dd></div>
+              </dl>
+            </div>
+            <div class="status-flow" id="orderProgress" aria-label="Order progress"></div>
+            <button class="solid-button" data-view="history">View Order History</button>
+          </section>
+
+          <section class="screen" id="weeklyScreen" aria-label="Weekly meal plan">
+            <div class="product-titlebar">
+              <button class="back-button ghost" data-view="home" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <h1>Weekly Meal Plan</h1>
+            </div>
+            <p class="screen-note">Personal meal plan for the whole week.</p>
+            <div class="plan-dashboard">
+              <article><span>Daily calorie target</span><strong id="weeklyCalorieTarget">1800 kcal/day</strong></article>
+              <article><span>Weekly budget</span><strong id="weeklyBudget">RM60.00</strong></article>
+              <article><span>Estimated spending</span><strong id="weeklyEstimated">RM47.40</strong></article>
+              <article><span>Remaining budget</span><strong id="weeklyRemaining">RM12.60</strong></article>
+            </div>
+            <div class="plan-header">
+              <div>
+                <span>AI Personalised Plan</span>
+                <strong>Breakfast, lunch and dinner suggestions</strong>
+              </div>
+              <button class="solid-button compact" id="subscribePlanButton">Activate Plan</button>
+            </div>
+            <div class="week-grid" id="weekGrid"></div>
+          </section>
+
+          <section class="screen" id="calorieScreen" aria-label="Daily calorie intake and health tracker">
+            <div class="product-titlebar">
+              <button class="back-button ghost" data-view="home" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <h1>Daily Calorie Intake</h1>
+            </div>
+            <div class="health-card">
+              <div class="calorie-ring">
+                <strong id="consumedCalories">1270 kcal</strong>
+                <span>consumed</span>
+              </div>
+              <div class="health-stats">
+                <span><strong id="calorieGoal">1800 kcal</strong> Daily goal</span>
+                <span><strong id="remainingCalories">530 kcal</strong> Remaining</span>
+                <span><strong id="burnedCalories">220 kcal</strong> Burned</span>
+              </div>
+            </div>
+            <div class="activity-grid">
+              <article><span>Steps</span><strong id="stepsCount">6,840</strong></article>
+              <article><span>Distance</span><strong id="distanceCount">4.8 km</strong></article>
+            </div>
+            <div class="macro-grid">
+              <article><span>Protein</span><strong id="proteinMacro">72g</strong></article>
+              <article><span>Carbs</span><strong id="carbMacro">168g</strong></article>
+              <article><span>Fat</span><strong id="fatMacro">42g</strong></article>
+            </div>
+            <div class="sync-card">
+              <strong>Health app integration placeholder</strong>
+              <p>Mock sync options for future full app development.</p>
+              <div id="healthSyncList"></div>
+            </div>
+            <button class="solid-button">Update Health Details</button>
+          </section>
+
+          <section class="screen" id="rewardsScreen" aria-label="Reward points">
+            <div class="product-titlebar">
+              <button class="back-button ghost" data-view="home" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <h1>Reward Points</h1>
+            </div>
+            <div class="reward-summary">
+              <span>Total Reward Points</span>
+              <strong>100 pts</strong>
+              <p>Standard conversion: 100 points = RM1 instant discount.</p>
+            </div>
+            <div class="reward-list">
+              <article><span>Instant discount</span><strong>100 pts = RM1</strong></article>
+              <article><span>Promotional Redemption: Free iced tea</span><strong>75 pts</strong></article>
+              <article><span>Promotional Redemption: Lunch combo upgrade</span><strong>100 pts</strong></article>
+            </div>
+          </section>
+
+          <section class="screen" id="runnerScreen" aria-label="Runner program hub">
+            <div class="product-titlebar">
+              <button class="back-button ghost" data-view="home" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <h1>Runner Program Hub</h1>
+            </div>
+            <div class="runner-status">
+              <div>
+                <span>Runner Mode</span>
+                <strong>Available</strong>
+              </div>
+              <button class="solid-button compact">Go Online</button>
+            </div>
+            <div class="runner-flow">
+              <span>Accept Job</span>
+              <span>Pick Up</span>
+              <span>Delivered</span>
+              <span>Points Credited</span>
+            </div>
+            <div class="runner-list" id="runnerList"></div>
+          </section>
+
+          <section class="screen" id="cateringScreen" aria-label="Campus catering">
+            <div class="screen-heading">
+              <button class="back-button" data-view="home" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <div>
+                <p>Campus catering</p>
+                <h1>Book food for club events</h1>
+              </div>
+            </div>
+            <form class="catering-form" id="cateringForm">
+              <label>
+                Event name
+                <input name="event" required placeholder="Example: ENT600 product pitch" />
+              </label>
+              <label>
+                Number of guests
+                <input name="guests" required min="10" type="number" placeholder="50" />
+              </label>
+              <label>
+                Preferred package
+                <select name="package">
+                  <option>Breakfast pack - RM8 per pax</option>
+                  <option>Lunch buffet - RM15 per pax</option>
+                  <option>Premium seminar meal - RM22 per pax</option>
+                </select>
+              </label>
+              <label>
+                Notes
+                <textarea name="notes" rows="4" placeholder="Dietary needs, pickup hall, serving time"></textarea>
+              </label>
+              <button class="solid-button" type="submit">Submit Catering Request</button>
+            </form>
+          </section>
+
+          <section class="screen" id="historyScreen" aria-label="Order history">
+            <div class="screen-heading">
+              <button class="back-button" data-view="home" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <div>
+                <p>History</p>
+                <h1>Recent campus orders</h1>
+              </div>
+            </div>
+            <div class="history-metrics" id="historyMetrics"></div>
+            <div class="history-list" id="historyList"></div>
+          </section>
+
+          <section class="screen" id="profileScreen" aria-label="Student profile">
+            <div class="product-titlebar profile-titlebar">
+              <button class="back-button ghost" data-view="home" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <h1>My Profile</h1>
+            </div>
+            <div class="profile-card product-profile-card">
+              <div class="avatar-large">A<span></span></div>
+              <p>Profile Picture</p>
+              <small>Tap to change</small>
+              <div class="profile-form">
+                <label>Full Name<input value="Ali Bin Ahmad" /></label>
+                <div class="two-col">
+                  <label>Age<select><option>22</option></select></label>
+                  <label>Gender<select><option>Male</option></select></label>
+                </div>
+                <div class="two-col">
+                  <label>Height<input value="162 cm" /></label>
+                  <label>Weight<input value="57 kg" /></label>
+                </div>
+                <label>Campus<input value="UiTM Kampus Seremban" /></label>
+              </div>
+              <button class="solid-button">Save Changes</button>
+            </div>
+          </section>
+
+          <section class="screen" id="inboxScreen" aria-label="Inbox">
+            <div class="screen-heading">
+              <button class="back-button" data-view="home" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <div>
+                <p>Inbox</p>
+                <h1>Meal updates</h1>
+              </div>
+            </div>
+            <div class="message-list" id="messageList"></div>
+          </section>
+
+          <section class="screen" id="settingsScreen" aria-label="Settings">
+            <div class="screen-heading">
+              <button class="back-button" data-view="home" aria-label="Back to home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <div>
+                <p>Settings</p>
+                <h1>App preferences</h1>
+              </div>
+            </div>
+            <div class="settings-list">
+              <div class="prototype-note">
+                <strong>Prototype note</strong>
+                <p>This is a lightweight mobile-friendly web-app prototype accessed through browser or QR code. A full iOS and Android mobile app can be developed in the future.</p>
+              </div>
+              <label class="toggle-row">
+                <span>Pickup reminders</span>
+                <input type="checkbox" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Halal-only menu filter</span>
+                <input type="checkbox" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Budget meal alerts</span>
+                <input type="checkbox" />
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="home" aria-label="Home">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m3 11 9-8 9 8" />
+              <path d="M5 10v11h14V10" />
+              <path d="M10 21v-6h4v6" />
+            </svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" data-view="history" aria-label="History">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7" />
+              <path d="M3 4v5h5" />
+              <path d="M12 7v6l4 2" />
+            </svg>
+            <span>History</span>
+          </button>
+          <button class="nav-item" data-view="profile" aria-label="Ali profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+            <span>Ali</span>
+          </button>
+          <button class="nav-item" data-view="inbox" aria-label="Inbox">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+            </svg>
+            <span>Inbox</span>
+          </button>
+          <button class="nav-item" data-view="settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z" />
+              <path d="M19.4 15a1.8 1.8 0 0 0 .4 2l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.8 1.8 0 0 0-2-.4 1.8 1.8 0 0 0-1 1.6V21a2 2 0 0 1-4 0v-.1a1.8 1.8 0 0 0-1-1.6 1.8 1.8 0 0 0-2 .4l-.1.1a2 2 0 0 1-2.8-2.8l.1-.1a1.8 1.8 0 0 0 .4-2 1.8 1.8 0 0 0-1.6-1H3a2 2 0 0 1 0-4h.1a1.8 1.8 0 0 0 1.6-1 1.8 1.8 0 0 0-.4-2l-.1-.1A2 2 0 0 1 7 4l.1.1a1.8 1.8 0 0 0 2 .4 1.8 1.8 0 0 0 1-1.6V3a2 2 0 0 1 4 0v.1a1.8 1.8 0 0 0 1 1.6 1.8 1.8 0 0 0 2-.4L17.2 4A2 2 0 0 1 20 6.8l-.1.1a1.8 1.8 0 0 0-.4 2 1.8 1.8 0 0 0 1.6 1h.1a2 2 0 0 1 0 4h-.1a1.8 1.8 0 0 0-1.7 1.1Z" />
+            </svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="app.js?v=interface-polish"></script>
+  </body>
+</html>

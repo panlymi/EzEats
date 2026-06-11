@@ -1,0 +1,5 @@
+pdf_previews/
+pdf-preview-chrome.png
+pdf-scroll-*.png
+inspect-pdf.cjs
+smoke-test.cjs

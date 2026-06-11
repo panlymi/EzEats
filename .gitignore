@@ -1,0 +1,11 @@
+.vercel/
+pdf_previews/
+pdf-preview-chrome.png
+pdf-scroll-*.png
+preview-home.png
+inspect-pdf.cjs
+smoke-test.cjs
+
+node_modules/
+.DS_Store
+Thumbs.db
